@@ -1,0 +1,36 @@
+name: Watch offline routing prototype
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  routing-smoke:
+    runs-on: macos-15
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: doom/tool/watch_route_prototype
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ram-labz/doom
+          ref: a0631a76be411d470e12e77e761b41493304f84e
+          token: ${{ secrets.DOOM_REPO_READ_TOKEN }}
+          persist-credentials: false
+          path: doom
+      - name: Test offline walking and driving
+        run: |
+          xcrun clang++ -std=c++17 -Wall -Wextra -Werror router.cpp smoke.cpp -o "$RUNNER_TEMP/watch-route-host"
+          "$RUNNER_TEMP/watch-route-host"
+      - name: Link for watchOS device and simulator
+        run: |
+          xcrun --sdk watchos clang++ -target arm64_32-apple-watchos10.0 \
+            -isysroot "$(xcrun --sdk watchos --show-sdk-path)" -std=c++17 \
+            -Wall -Wextra -Werror router.cpp smoke.cpp -o "$RUNNER_TEMP/watch-route-device"
+          xcrun --sdk watchsimulator clang++ -target arm64-apple-watchos10.0-simulator \
+            -isysroot "$(xcrun --sdk watchsimulator --show-sdk-path)" -std=c++17 \
+            -Wall -Wextra -Werror router.cpp smoke.cpp -o "$RUNNER_TEMP/watch-route-simulator"
+          file "$RUNNER_TEMP/watch-route-device" "$RUNNER_TEMP/watch-route-simulator"
