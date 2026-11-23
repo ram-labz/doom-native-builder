@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "regions": [
+    {
+      "id": "ford-island-pearl-harbor",
+      "name": "Ford Island and Pearl Harbor",
+      "coverage": "Ford Island, the bridge, and the adjoining Pearl Harbor shoreline. Nearby ZIP 96818.",
+      "aliases": [
+        "96818",
+        "Honolulu",
+        "Oahu",
+        "Hawaiʻi",
+        "Hawaii",
+        "Ford Island",
+        "Pearl Harbor"
+      ],
+      "south": 21.344,
+      "west": -157.97,
+      "north": 21.384,
+      "east": -157.925,
+      "url": "https://raw.githubusercontent.com/ram-labz/doom-native-builder/watch-road-data-v1/ford-island-roads.json",
+      "bytes": 1767417,
+      "sha256": "967e8dcaab45dd82dbb60df268ed7b05fde8af3d0053d5f3eb1ab76d5e3ac884"
+    }
+  ]
+}
